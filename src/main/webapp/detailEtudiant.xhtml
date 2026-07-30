@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/registre.xhtml">
+
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="id"/>
+            <f:event type="preRenderView" listener="#{etudiantBean.chargerEtudiant(param.id)}"/>
+        </f:metadata>
+    </ui:define>
+
+    <ui:define name="titre">Dossier étudiant — Gestion Scolarité</ui:define>
+
+    <ui:define name="surtitre">Dossier individuel</ui:define>
+
+    <ui:define name="titrePage">
+        <h:outputText value="#{etudiantBean.etudiantSelectionne.nom} #{etudiantBean.etudiantSelectionne.prenom}"
+                      rendered="#{not empty etudiantBean.etudiantSelectionne}"/>
+        <h:outputText value="Dossier introuvable"
+                      rendered="#{empty etudiantBean.etudiantSelectionne}"/>
+    </ui:define>
+
+    <ui:define name="note">
+        <h:outputText value="Consulter l'identité de l'étudiant, ses inscriptions aux cours et enregistrer ses notes."
+                      rendered="#{not empty etudiantBean.etudiantSelectionne}"/>
+    </ui:define>
+
+    <ui:define name="cachet">
+        <h:panelGroup layout="block" styleClass="cachet"
+                      rendered="#{not empty etudiantBean.etudiantSelectionne}">
+            <span class="cachet__nombre">
+                <h:outputText value="#{etudiantBean.etudiantSelectionne.inscriptions.size()}"/>
+            </span>
+            <span class="cachet__libelle">Cours</span>
+        </h:panelGroup>
+    </ui:define>
+
+    <ui:define name="contenu">
+
+        <h:panelGroup layout="block" styleClass="vide"
+                      rendered="#{empty etudiantBean.etudiantSelectionne}">
+            <h2>Aucun dossier ne correspond</h2>
+            <p>
+                L'identifiant demandé ne correspond à aucun étudiant du registre.
+            </p>
+            <h:link outcome="etudiants" value="Revenir au registre"
+                    styleClass="bouton bouton--primaire"/>
+        </h:panelGroup>
+
+        <h:panelGroup layout="block" styleClass="grille"
+                      rendered="#{not empty etudiantBean.etudiantSelectionne}">
+
+            <!-- Identité -->
+            <div class="panneau">
+                <p class="panneau__titre">Identité</p>
+                <div class="panneau__corps">
+                    <div class="fiche">
+
+                        <div class="fiche__ligne">
+                            <div class="fiche__cle">Matricule</div>
+                            <div class="fiche__valeur">
+                                <h:outputText value="#{etudiantBean.etudiantSelectionne.matricule}"
+                                              styleClass="matricule"/>
+                            </div>
+                        </div>
+
+                        <div class="fiche__ligne">
+                            <div class="fiche__cle">Nom</div>
+                            <div class="fiche__valeur">
+                                <h:outputText value="#{etudiantBean.etudiantSelectionne.nom}"/>
+                            </div>
+                        </div>
+
+                        <div class="fiche__ligne">
+                            <div class="fiche__cle">Prénom</div>
+                            <div class="fiche__valeur">
+                                <h:outputText value="#{etudiantBean.etudiantSelectionne.prenom}"/>
+                            </div>
+                        </div>
+
+                        <div class="fiche__ligne">
+                            <div class="fiche__cle">Adresse électronique</div>
+                            <div class="fiche__valeur">
+                                <h:outputText value="#{etudiantBean.etudiantSelectionne.email}"/>
+                            </div>
+                        </div>
+
+                        <div class="fiche__ligne">
+                            <div class="fiche__cle">Date de naissance</div>
+                            <div class="fiche__valeur">
+                                <h:outputText value="#{etudiantBean.etudiantSelectionne.dateNaissance}">
+                                    <f:convertDateTime type="localDate" pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="actions-barre">
+                        <h:link outcome="etudiants" value="Revenir au registre"
+                                styleClass="bouton bouton--discret"/>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inscriptions et notes -->
+            <div class="panneau">
+                <p class="panneau__titre">Inscriptions et notes</p>
+                <div class="panneau__corps">
+
+                    <h:dataTable value="#{etudiantBean.etudiantSelectionne.inscriptions}" var="i"
+                                 styleClass="registre"
+                                 columnClasses="matricule,,,,actions"
+                                 rendered="#{not empty etudiantBean.etudiantSelectionne.inscriptions}">
+
+                        <h:column>
+                            <f:facet name="header">Code</f:facet>
+                            <h:outputText value="#{i.cours.code}"/>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">Intitulé du cours</f:facet>
+                            <h:outputText value="#{i.cours.intitule}"/>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">Année universitaire</f:facet>
+                            <h:outputText value="#{i.annee}"/>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">Note</f:facet>
+                            <h:outputText value="#{i.note} / 20" styleClass="etat etat--inscrit"
+                                          rendered="#{not empty i.note}"/>
+                            <h:outputText value="Non notée" styleClass="etat etat--attente"
+                                          rendered="#{empty i.note}"/>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">Enregistrer la note</f:facet>
+                            <h:form rendered="#{empty i.note}">
+                                <h:inputText id="note" value="#{etudiantBean.noteSaisie}"
+                                             label="Note" required="true"/>
+                                <h:commandButton value="Enregistrer la note"
+                                                 action="#{etudiantBean.enregistrerNote}"
+                                                 styleClass="bouton">
+                                    <f:setPropertyActionListener
+                                            target="#{etudiantBean.inscriptionIdPourNote}"
+                                            value="#{i.id}"/>
+                                </h:commandButton>
+                            </h:form>
+                            <h:outputText value="—" rendered="#{not empty i.note}"/>
+                        </h:column>
+
+                    </h:dataTable>
+
+                    <h:panelGroup layout="block" styleClass="vide"
+                                  rendered="#{empty etudiantBean.etudiantSelectionne.inscriptions}">
+                        <h2>Aucune inscription</h2>
+                        <p>Cet étudiant n'est inscrit à aucun cours pour le moment.</p>
+                    </h:panelGroup>
+
+                </div>
+            </div>
+
+            <!-- Nouvelle inscription -->
+            <div class="panneau">
+                <p class="panneau__titre">Inscrire à un cours</p>
+                <div class="panneau__corps">
+
+                    <h:form id="formInscription">
+
+                        <div class="grille grille--2">
+
+                            <div class="champ">
+                                <h:outputLabel for="cours" value="Cours" styleClass="etiquette"/>
+                                <h:selectOneMenu id="cours" value="#{etudiantBean.coursIdChoisi}"
+                                                 label="Cours" required="true"
+                                                 converter="jakarta.faces.Long">
+                                    <f:selectItem itemValue="#{null}"
+                                                  itemLabel="— Choisir un cours —"
+                                                  noSelectionOption="true"/>
+                                    <f:selectItems value="#{etudiantBean.coursDisponibles}" var="c"
+                                                   itemValue="#{c.id}"
+                                                   itemLabel="#{c.code} — #{c.intitule}"/>
+                                </h:selectOneMenu>
+                                <h:message for="cours" styleClass="champ__aide"/>
+                            </div>
+
+                            <div class="champ">
+                                <h:outputLabel for="annee" value="Année universitaire"
+                                               styleClass="etiquette"/>
+                                <h:inputText id="annee" value="#{etudiantBean.anneeChoisie}"
+                                             label="Année universitaire" required="true"/>
+                                <p class="champ__aide">Format attendu : 2025-2026</p>
+                                <h:message for="annee" styleClass="champ__aide"/>
+                            </div>
+
+                        </div>
+
+                        <div class="actions-barre">
+                            <h:commandButton value="Inscrire à ce cours"
+                                             action="#{etudiantBean.inscrire}"
+                                             styleClass="bouton bouton--primaire"/>
+                        </div>
+
+                    </h:form>
+
+                </div>
+            </div>
+
+        </h:panelGroup>
+
+    </ui:define>
+
+</ui:composition>

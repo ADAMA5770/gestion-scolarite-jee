@@ -1,0 +1,552 @@
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* ==========================================================================
+   Gestion Scolarité — système de design « Registre »
+   Direction : instrument administratif, pas vitrine commerciale.
+   Encre bleu-noir sur papier, accent violet ronéotype, rouge réservé
+   aux actions destructives.
+   ========================================================================== */
+
+:root {
+    --encre:        #16233A;
+    --encre-doux:   #48566E;
+    --encre-tenu:   #7A8598;
+
+    --papier:       #F4F6F8;
+    --surface:      #FFFFFF;
+    --surface-alt:  #FAFBFC;
+
+    --reglure:      #DEE3EA;
+    --reglure-forte:#C3CBD6;
+
+    --roneo:        #4E3A93;
+    --roneo-pale:   #EFECF8;
+    --roneo-bord:   #C9BFE8;
+
+    --cachet:       #A32D2D;
+    --cachet-pale:  #FBEDED;
+    --valide:       #1F6B52;
+    --valide-pale:  #E8F3EE;
+    --attente:      #8A5A0B;
+    --attente-pale: #FBF1DF;
+
+    --rayon:        4px;
+    --ombre-champ:  0 0 0 3px rgba(78, 58, 147, 0.14);
+
+    --pas-1: 4px;
+    --pas-2: 8px;
+    --pas-3: 12px;
+    --pas-4: 16px;
+    --pas-5: 24px;
+    --pas-6: 32px;
+    --pas-7: 48px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--papier);
+    color: var(--encre);
+    font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    font-feature-settings: 'tnum' 1;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   Bandeau — en-tête d'établissement
+   -------------------------------------------------------------------------- */
+
+.bandeau {
+    background: var(--encre);
+    color: #FFFFFF;
+    border-bottom: 3px solid var(--roneo);
+}
+
+.bandeau__interieur {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: var(--pas-4) var(--pas-5);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--pas-4);
+    flex-wrap: wrap;
+}
+
+.bandeau__marque {
+    font-family: 'Spectral', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
+    color: #FFFFFF;
+}
+
+.bandeau__session {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+/* --------------------------------------------------------------------------
+   Navigation — onglets de registre
+   -------------------------------------------------------------------------- */
+
+.onglets {
+    background: var(--encre);
+    border-bottom: 1px solid var(--reglure);
+}
+
+.onglets__interieur {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 var(--pas-5);
+    display: flex;
+    gap: var(--pas-1);
+    overflow-x: auto;
+}
+
+.onglets a {
+    display: block;
+    padding: var(--pas-3) var(--pas-4);
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    transition: color 120ms ease, border-color 120ms ease;
+}
+
+.onglets a:hover { color: #FFFFFF; }
+
+.onglets a.actif {
+    color: #FFFFFF;
+    border-bottom-color: var(--roneo);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   Page
+   -------------------------------------------------------------------------- */
+
+.page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: var(--pas-6) var(--pas-5) var(--pas-7);
+}
+
+.entete {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--pas-5);
+    padding-bottom: var(--pas-4);
+    border-bottom: 2px solid var(--encre);
+    margin-bottom: var(--pas-5);
+}
+
+.entete__surtitre {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--roneo);
+    margin: 0 0 var(--pas-2);
+}
+
+.entete h1 {
+    font-family: 'Spectral', Georgia, serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    margin: 0;
+}
+
+.entete__note {
+    color: var(--encre-doux);
+    font-size: 14px;
+    margin: var(--pas-2) 0 0;
+    max-width: 60ch;
+}
+
+/* Signature : le cachet. Compteur d'enregistrements en tampon d'encre. */
+
+.cachet {
+    flex-shrink: 0;
+    width: 92px;
+    height: 92px;
+    border: 2px solid var(--roneo);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-7deg);
+    color: var(--roneo);
+    box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 4px var(--roneo-bord);
+    background: var(--roneo-pale);
+}
+
+.cachet__nombre {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.cachet__libelle {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Carte / panneau
+   -------------------------------------------------------------------------- */
+
+.panneau {
+    background: var(--surface);
+    border: 1px solid var(--reglure);
+    border-radius: var(--rayon);
+}
+
+.panneau__titre {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--encre-doux);
+    padding: var(--pas-3) var(--pas-4);
+    border-bottom: 1px solid var(--reglure);
+    background: var(--surface-alt);
+    margin: 0;
+}
+
+.panneau__corps { padding: var(--pas-5); }
+
+.grille { display: grid; gap: var(--pas-4); }
+.grille--2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grille--3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+/* --------------------------------------------------------------------------
+   Tableaux — le registre proprement dit
+   h:dataTable produit un <table> nu : on le style par l'élément.
+   -------------------------------------------------------------------------- */
+
+.registre,
+table.registre {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--reglure);
+    border-radius: var(--rayon);
+    overflow: hidden;
+    font-size: 14px;
+}
+
+.registre thead th {
+    background: var(--surface-alt);
+    border-bottom: 2px solid var(--reglure-forte);
+    padding: var(--pas-3) var(--pas-4);
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--encre-doux);
+    white-space: nowrap;
+}
+
+.registre tbody td {
+    padding: var(--pas-3) var(--pas-4);
+    border-bottom: 1px solid var(--reglure);
+    vertical-align: middle;
+}
+
+.registre tbody tr:last-child td { border-bottom: none; }
+.registre tbody tr:nth-child(even) { background: var(--surface-alt); }
+
+.registre tbody tr:hover {
+    background: var(--roneo-pale);
+    box-shadow: inset 3px 0 0 var(--roneo);
+}
+
+.registre td.matricule,
+.matricule {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--roneo);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.registre td.nombre { text-align: right; font-variant-numeric: tabular-nums; }
+.registre td.actions { text-align: right; white-space: nowrap; }
+
+/* --------------------------------------------------------------------------
+   Formulaires
+   h:inputText / h:selectOneMenu produisent input et select nus.
+   -------------------------------------------------------------------------- */
+
+.champ { margin-bottom: var(--pas-4); }
+
+.champ > label,
+label.etiquette {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--encre-doux);
+    margin-bottom: var(--pas-2);
+}
+
+.champ__aide {
+    font-size: 12px;
+    color: var(--encre-tenu);
+    margin: var(--pas-2) 0 0;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="password"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 9px var(--pas-3);
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--encre);
+    background: var(--surface);
+    border: 1px solid var(--reglure-forte);
+    border-radius: var(--rayon);
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+input:hover, select:hover, textarea:hover { border-color: var(--encre-tenu); }
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--roneo);
+    box-shadow: var(--ombre-champ);
+}
+
+input::placeholder, textarea::placeholder { color: var(--encre-tenu); }
+
+textarea { min-height: 96px; resize: vertical; }
+
+/* --------------------------------------------------------------------------
+   Boutons
+   h:commandButton produit <input type="submit">, h:commandLink un <a>.
+   -------------------------------------------------------------------------- */
+
+.actions-barre {
+    display: flex;
+    gap: var(--pas-3);
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: var(--pas-5);
+    padding-top: var(--pas-4);
+    border-top: 1px solid var(--reglure);
+}
+
+button,
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+.bouton {
+    display: inline-block;
+    padding: 9px var(--pas-4);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--encre);
+    background: var(--surface);
+    border: 1px solid var(--reglure-forte);
+    border-radius: var(--rayon);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 120ms ease, border-color 120ms ease;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.bouton:hover {
+    background: var(--surface-alt);
+    border-color: var(--encre-tenu);
+}
+
+button:focus-visible,
+input[type="submit"]:focus-visible,
+.bouton:focus-visible {
+    outline: none;
+    box-shadow: var(--ombre-champ);
+    border-color: var(--roneo);
+}
+
+button:active, input[type="submit"]:active, .bouton:active { transform: translateY(1px); }
+
+.bouton--primaire,
+input[type="submit"].bouton--primaire {
+    background: var(--roneo);
+    border-color: var(--roneo);
+    color: #FFFFFF;
+}
+
+.bouton--primaire:hover,
+input[type="submit"].bouton--primaire:hover {
+    background: #3F2E78;
+    border-color: #3F2E78;
+}
+
+.bouton--danger,
+input[type="submit"].bouton--danger {
+    color: var(--cachet);
+    border-color: #E4C3C3;
+    background: var(--surface);
+}
+
+.bouton--danger:hover { background: var(--cachet-pale); border-color: var(--cachet); }
+
+.bouton--discret {
+    background: transparent;
+    border-color: transparent;
+    color: var(--encre-doux);
+    padding-left: var(--pas-2);
+    padding-right: var(--pas-2);
+}
+
+.bouton--discret:hover { background: var(--reglure); color: var(--encre); }
+
+/* --------------------------------------------------------------------------
+   Fiche — paires libellé / valeur du dossier étudiant
+   -------------------------------------------------------------------------- */
+
+.fiche { border-top: 1px solid var(--reglure); }
+
+.fiche__ligne {
+    display: flex;
+    gap: var(--pas-4);
+    padding: var(--pas-3) 0;
+    border-bottom: 1px solid var(--reglure);
+}
+
+.fiche__cle {
+    flex: 0 0 190px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--encre-tenu);
+    padding-top: 3px;
+}
+
+.fiche__valeur { flex: 1; min-width: 0; }
+
+/* --------------------------------------------------------------------------
+   États
+   -------------------------------------------------------------------------- */
+
+.etat {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.etat--inscrit   { background: var(--valide-pale);  color: var(--valide);  }
+.etat--attente   { background: var(--attente-pale); color: var(--attente); }
+.etat--suspendu  { background: var(--cachet-pale);  color: var(--cachet);  }
+.etat--neutre    { background: var(--reglure);      color: var(--encre-doux); }
+
+/* --------------------------------------------------------------------------
+   Messages — h:messages produit une <ul> ou une <table>
+   -------------------------------------------------------------------------- */
+
+.messages ul, ul.messages { list-style: none; margin: 0 0 var(--pas-5); padding: 0; }
+
+.messages li,
+.avis {
+    padding: var(--pas-3) var(--pas-4);
+    border-left: 3px solid var(--roneo);
+    background: var(--roneo-pale);
+    border-radius: 0;
+    font-size: 14px;
+    margin-bottom: var(--pas-2);
+}
+
+.avis--erreur  { border-left-color: var(--cachet); background: var(--cachet-pale); color: var(--cachet); }
+.avis--succes  { border-left-color: var(--valide); background: var(--valide-pale); color: var(--valide); }
+
+/* --------------------------------------------------------------------------
+   Vide — une page vide est une invitation, pas une excuse
+   -------------------------------------------------------------------------- */
+
+.vide {
+    text-align: center;
+    padding: var(--pas-7) var(--pas-5);
+    background: var(--surface);
+    border: 1px dashed var(--reglure-forte);
+    border-radius: var(--rayon);
+}
+
+.vide h2 {
+    font-family: 'Spectral', Georgia, serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 var(--pas-2);
+}
+
+.vide p { color: var(--encre-doux); margin: 0 0 var(--pas-4); }
+
+/* --------------------------------------------------------------------------
+   Divers
+   -------------------------------------------------------------------------- */
+
+a { color: var(--roneo); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: #3F2E78; }
+
+.pied {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: var(--pas-5);
+    border-top: 1px solid var(--reglure);
+    color: var(--encre-tenu);
+    font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.04em;
+}
+
+@media (max-width: 720px) {
+    .entete { flex-direction: column; }
+    .cachet { transform: rotate(-4deg); width: 76px; height: 76px; }
+    .fiche__ligne { flex-direction: column; gap: var(--pas-1); }
+    .fiche__cle { flex-basis: auto; }
+    .page { padding: var(--pas-5) var(--pas-4) var(--pas-6); }
+    .registre { display: block; overflow-x: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

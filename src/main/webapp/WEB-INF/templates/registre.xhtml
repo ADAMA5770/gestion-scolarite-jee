@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title><ui:insert name="titre">Gestion de la scolarité</ui:insert></title>
+    <h:outputStylesheet library="css" name="scolarite.css"/>
+</h:head>
+
+<h:body>
+
+    <!-- Emplacement des f:metadata / f:viewParam des pages qui reçoivent
+         des paramètres GET (detailEtudiant.xhtml). -->
+    <ui:insert name="metadata"/>
+
+    <header class="bandeau">
+        <div class="bandeau__interieur">
+            <p class="bandeau__marque">Institut Supérieur Sainte-Geneviève</p>
+            <span class="bandeau__session">Service de la scolarité</span>
+        </div>
+    </header>
+
+    <nav class="onglets">
+        <div class="onglets__interieur">
+            <h:link outcome="index" value="Accueil"
+                    styleClass="#{view.viewId eq '/index.xhtml' ? 'actif' : ''}"/>
+            <h:link outcome="etudiants" value="Registre des étudiants"
+                    styleClass="#{(view.viewId eq '/etudiants.xhtml' or view.viewId eq '/detailEtudiant.xhtml') ? 'actif' : ''}"/>
+            <h:link outcome="ajouterEtudiant" value="Inscrire un étudiant"
+                    styleClass="#{view.viewId eq '/ajouterEtudiant.xhtml' ? 'actif' : ''}"/>
+        </div>
+    </nav>
+
+    <main class="page">
+
+        <div class="entete">
+            <div>
+                <p class="entete__surtitre">
+                    <ui:insert name="surtitre">Registre général</ui:insert>
+                </p>
+                <h1><ui:insert name="titrePage">Gestion de la scolarité</ui:insert></h1>
+                <p class="entete__note">
+                    <ui:insert name="note"/>
+                </p>
+            </div>
+            <ui:insert name="cachet"/>
+        </div>
+
+        <h:messages id="avis"
+                    layout="list"
+                    styleClass="messages"
+                    infoClass="avis avis--succes"
+                    warnClass="avis"
+                    errorClass="avis avis--erreur"
+                    fatalClass="avis avis--erreur"
+                    showDetail="true"
+                    showSummary="true"/>
+
+        <ui:insert name="contenu"/>
+
+    </main>
+
+    <footer class="pied">
+        Gestion Scolarité — Jakarta EE · Registre tenu par le service de la scolarité
+    </footer>
+
+</h:body>
+</html>

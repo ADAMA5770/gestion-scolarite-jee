@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/registre.xhtml">
+
+    <ui:define name="titre">Accueil — Gestion Scolarité</ui:define>
+
+    <ui:define name="surtitre">Poste de travail</ui:define>
+
+    <ui:define name="titrePage">Registre de la scolarité</ui:define>
+
+    <ui:define name="note">
+        Consulter les dossiers étudiants, inscrire un nouvel étudiant, gérer les
+        inscriptions aux cours et enregistrer les notes de l'année universitaire.
+    </ui:define>
+
+    <ui:define name="contenu">
+
+        <div class="grille grille--2">
+
+            <div class="panneau">
+                <p class="panneau__titre">Registre des étudiants</p>
+                <div class="panneau__corps">
+                    <p>
+                        Parcourir l'ensemble des dossiers ouverts : matricule, identité,
+                        adresse électronique et date de naissance.
+                    </p>
+                    <div class="actions-barre">
+                        <h:link outcome="etudiants" value="Ouvrir le registre"
+                                styleClass="bouton bouton--primaire"/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panneau">
+                <p class="panneau__titre">Nouveau dossier</p>
+                <div class="panneau__corps">
+                    <p>
+                        Ouvrir un dossier pour un étudiant qui n'est pas encore enregistré
+                        au registre de l'établissement.
+                    </p>
+                    <div class="actions-barre">
+                        <h:link outcome="ajouterEtudiant" value="Inscrire un étudiant"
+                                styleClass="bouton"/>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </ui:define>
+
+</ui:composition>

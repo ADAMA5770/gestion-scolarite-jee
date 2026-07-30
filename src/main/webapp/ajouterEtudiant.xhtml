@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/registre.xhtml">
+
+    <ui:define name="titre">Inscrire un étudiant — Gestion Scolarité</ui:define>
+
+    <ui:define name="surtitre">Ouverture de dossier</ui:define>
+
+    <ui:define name="titrePage">Nouveau dossier étudiant</ui:define>
+
+    <ui:define name="note">
+        Renseigner l'identité de l'étudiant. Le matricule et l'adresse électronique
+        doivent être uniques dans le registre.
+    </ui:define>
+
+    <ui:define name="contenu">
+
+        <h:form id="formEtudiant">
+
+            <div class="panneau">
+                <p class="panneau__titre">Identité de l'étudiant</p>
+
+                <div class="panneau__corps">
+
+                    <div class="grille grille--2">
+
+                        <div class="champ">
+                            <h:outputLabel for="matricule" value="Matricule"
+                                           styleClass="etiquette"/>
+                            <h:inputText id="matricule"
+                                         value="#{etudiantBean.etudiantCourant.matricule}"
+                                         label="Matricule"
+                                         required="true"/>
+                            <h:message for="matricule" styleClass="champ__aide"/>
+                        </div>
+
+                        <div class="champ">
+                            <h:outputLabel for="email" value="Adresse électronique"
+                                           styleClass="etiquette"/>
+                            <h:inputText id="email"
+                                         value="#{etudiantBean.etudiantCourant.email}"
+                                         label="Adresse électronique"
+                                         required="true"/>
+                            <h:message for="email" styleClass="champ__aide"/>
+                        </div>
+
+                        <div class="champ">
+                            <h:outputLabel for="nom" value="Nom" styleClass="etiquette"/>
+                            <h:inputText id="nom"
+                                         value="#{etudiantBean.etudiantCourant.nom}"
+                                         label="Nom"
+                                         required="true"/>
+                            <h:message for="nom" styleClass="champ__aide"/>
+                        </div>
+
+                        <div class="champ">
+                            <h:outputLabel for="prenom" value="Prénom" styleClass="etiquette"/>
+                            <h:inputText id="prenom"
+                                         value="#{etudiantBean.etudiantCourant.prenom}"
+                                         label="Prénom"
+                                         required="true"/>
+                            <h:message for="prenom" styleClass="champ__aide"/>
+                        </div>
+
+                        <div class="champ">
+                            <h:outputLabel for="dateNaissance" value="Date de naissance"
+                                           styleClass="etiquette"/>
+                            <h:inputText id="dateNaissance"
+                                         value="#{etudiantBean.etudiantCourant.dateNaissance}"
+                                         label="Date de naissance">
+                                <f:convertDateTime type="localDate" pattern="dd/MM/yyyy"/>
+                            </h:inputText>
+                            <p class="champ__aide">Format attendu : jj/mm/aaaa — champ facultatif.</p>
+                            <h:message for="dateNaissance" styleClass="champ__aide"/>
+                        </div>
+
+                    </div>
+
+                    <div class="actions-barre">
+                        <h:commandButton value="Enregistrer le dossier"
+                                         action="#{etudiantBean.creerEtudiant}"
+                                         styleClass="bouton bouton--primaire"/>
+                        <h:link outcome="etudiants" value="Revenir au registre"
+                                styleClass="bouton bouton--discret"/>
+                    </div>
+
+                </div>
+            </div>
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

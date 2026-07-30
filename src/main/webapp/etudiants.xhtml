@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/registre.xhtml">
+
+    <ui:define name="titre">Registre des étudiants — Gestion Scolarité</ui:define>
+
+    <ui:define name="surtitre">Registre général</ui:define>
+
+    <ui:define name="titrePage">Étudiants inscrits</ui:define>
+
+    <ui:define name="note">
+        Liste des dossiers ouverts au registre de l'établissement. Consulter un dossier
+        pour gérer ses inscriptions aux cours et ses notes.
+    </ui:define>
+
+    <ui:define name="cachet">
+        <div class="cachet">
+            <span class="cachet__nombre">
+                <h:outputText value="#{etudiantBean.etudiants.size()}"/>
+            </span>
+            <span class="cachet__libelle">Dossiers</span>
+        </div>
+    </ui:define>
+
+    <ui:define name="contenu">
+
+        <h:panelGroup layout="block" rendered="#{not empty etudiantBean.etudiants}">
+
+            <h:dataTable value="#{etudiantBean.etudiants}" var="e"
+                         styleClass="registre"
+                         columnClasses="matricule,,,,,actions">
+
+                <h:column>
+                    <f:facet name="header">Matricule</f:facet>
+                    <h:outputText value="#{e.matricule}"/>
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Nom</f:facet>
+                    <h:outputText value="#{e.nom}"/>
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Prénom</f:facet>
+                    <h:outputText value="#{e.prenom}"/>
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Adresse électronique</f:facet>
+                    <h:outputText value="#{e.email}"/>
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Date de naissance</f:facet>
+                    <h:outputText value="#{e.dateNaissance}">
+                        <f:convertDateTime type="localDate" pattern="dd/MM/yyyy"/>
+                    </h:outputText>
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Dossier</f:facet>
+                    <h:link outcome="detailEtudiant" value="Consulter le dossier"
+                            styleClass="bouton bouton--discret">
+                        <f:param name="id" value="#{e.id}"/>
+                    </h:link>
+                </h:column>
+
+            </h:dataTable>
+
+            <div class="actions-barre">
+                <h:link outcome="ajouterEtudiant" value="Inscrire un étudiant"
+                        styleClass="bouton bouton--primaire"/>
+            </div>
+
+        </h:panelGroup>
+
+        <h:panelGroup layout="block" styleClass="vide"
+                      rendered="#{empty etudiantBean.etudiants}">
+            <h2>Aucun dossier au registre</h2>
+            <p>
+                Le registre ne contient encore aucun étudiant. Ouvrir un premier dossier
+                pour commencer à enregistrer les inscriptions.
+            </p>
+            <h:link outcome="ajouterEtudiant" value="Inscrire un étudiant"
+                    styleClass="bouton bouton--primaire"/>
+        </h:panelGroup>
+
+    </ui:define>
+
+</ui:composition>
